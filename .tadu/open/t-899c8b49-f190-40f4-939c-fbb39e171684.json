@@ -4,8 +4,12 @@
   "title": "`usb2phy` charger detection reports all cable states zero with VBUS",
   "state": "pending",
   "category": "bugs",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "present and the gadget enumerated (2026-09-10). This does not diagnose wiring",
     "or bvalid: `EXTCON_USB` is only published for SDP, and peripheral mode does",
@@ -15,6 +19,10 @@
     "Evidence: `docs/evidence/2026-09-10-charging/README.md`, review section,",
     "`c6aaef3`. Next: trace BC1.2 detection with known SDP and DCP sources before",
     "attributing the all-zero state to a hardware signal.",
-    "2026-12-16: docs/evidence/2026-10-29-usb2phy-chgdet/README.md lists the hypotheses from the source and how to switch on the driver's trace. Open: run it on the tablet with a known SDP and a known DCP."
+    "2026-12-16: docs/evidence/2026-10-29-usb2phy-chgdet/README.md lists the hypotheses from the source and how to switch on the driver's trace. Open: run it on the tablet with a known SDP and a known DCP.",
+    "2026-12-26: Next check from the existing record: trace BC1.2 detection with known SDP and DCP sources before attributing the all-zero state to a hardware signal."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

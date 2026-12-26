@@ -4,7 +4,17 @@
   "title": "A power-off that sticks when unplugged: holding power with USB in reboots",
   "state": "blocked",
   "category": "appliance",
-  "type": "untriaged",
-  "priority": "untriaged",
-  "blocker": "into charger mode instead of switching off (measured 2026-09-03). Blocked: needs the tablet unplugged and the power button held by hand; RK816 shutdown path in the kernel to read first."
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
+  "blocker": "into charger mode instead of switching off (measured 2026-09-03). Blocked: needs the tablet unplugged and the power button held by hand; RK816 shutdown path in the kernel to read first.",
+  "notes": [
+    "2026-12-26: Separate results obtained in simulation from observations on the target hardware."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
+  ]
 }

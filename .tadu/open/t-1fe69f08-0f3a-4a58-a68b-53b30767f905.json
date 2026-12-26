@@ -4,12 +4,20 @@
   "title": "Verify wake by power key after the v87 sleep fix (2026-09-11)",
   "state": "in_progress",
   "category": "appliance",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "validation"
+  ],
   "notes": [
     "Charger auto-sleep and stillness-based pickup arming are measured and closed",
     "in `TODO_LOG.md` (`79eea3d`); waking with the power key still needs I",
     "at the tablet. The Vibra asset decodes correctly, but U-Boot's rendering is",
-    "not accepted: the separate smudge item below remains blocked."
+    "not accepted: the separate smudge item below remains blocked.",
+    "2026-12-26: Cross-check the original evidence for `TODO_LOG.md`, `79eea3d`."
+  ],
+  "done_when": [
+    "Record the input, the expected result and the actual result for the named check."
   ]
 }

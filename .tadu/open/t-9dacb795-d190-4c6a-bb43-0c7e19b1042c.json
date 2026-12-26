@@ -4,11 +4,19 @@
   "title": "Confirm the reconnect status on the physical tablet. dmxdesk v0.1.10",
   "state": "in_progress",
   "category": "dmx-desk-phase-a",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "shows a small status-bar warning during connection and sync, leaving the",
     "page undimmed; the render test covers both states. Next: inspect the screen",
-    "during a deliberate master disconnect and reconnect over weak Wi-Fi."
+    "during a deliberate master disconnect and reconnect over weak Wi-Fi.",
+    "2026-12-26: Next check from the existing record: inspect the screen during a deliberate master disconnect and reconnect over weak Wi-Fi."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

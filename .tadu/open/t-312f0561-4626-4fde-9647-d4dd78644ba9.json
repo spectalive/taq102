@@ -4,13 +4,21 @@
   "title": "Verify burst priority over a running state at the physical rig (Phase 5)",
   "state": "in_progress",
   "category": "dmx-desk-phase-a",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "All 25 hits now press capped Flash buttons with Override and ForceLTP, and",
     "the v96 tablet enables them against the live modified QLC+ runtime. Loopback",
     "Art-Net keeps all four 7R wheels white over Fiesta and returns them to the",
     "underlying colour after expiry, including a disconnected client. Next:",
-    "measure colour, shutter, smoke and restoration at the FT232R output."
+    "measure colour, shutter, smoke and restoration at the FT232R output.",
+    "2026-12-26: Next check from the existing record: measure colour, shutter, smoke and restoration at the FT232R output."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

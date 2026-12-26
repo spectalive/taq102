@@ -4,11 +4,19 @@
   "title": "The -256 dBm gate in `read_wifi` is untested against a live",
   "state": "pending",
   "category": "bugs",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "validation"
+  ],
   "notes": [
     "unassociated interface: it went in after the link had already been",
     "recovered. Check it the next time the chip comes up without associating.",
-    "2026-12-16: the parser is host-tested on the measured NO-CARRIER row, the -99 and -100 dBm edge and a missing table. Open: see zero bars on the vendor interface."
+    "2026-12-16: the parser is host-tested on the measured NO-CARRIER row, the -99 and -100 dBm edge and a missing table. Open: see zero bars on the vendor interface.",
+    "2026-12-26: Next check from the existing record: time the chip comes up without associating."
+  ],
+  "done_when": [
+    "Record the input, the expected result and the actual result for the named check."
   ]
 }

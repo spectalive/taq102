@@ -4,7 +4,17 @@
   "title": "`GLCUBE_FINISH=1` (a `glFinish` between `eglSwapBuffers` and scanout)",
   "state": "blocked",
   "category": "pending-decisions",
-  "type": "untriaged",
-  "priority": "untriaged",
-  "blocker": "stays a diagnostic; the black flashes were the accelerometer i2c read in the render loop, since fixed. Decide after a long run whether to drop the switch. Blocked: observation over a long run: any black frame with the default build?"
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
+  "blocker": "stays a diagnostic; the black flashes were the accelerometer i2c read in the render loop, since fixed. Decide after a long run whether to drop the switch. Blocked: observation over a long run: any black frame with the default build?",
+  "notes": [
+    "2026-12-26: Separate results obtained in simulation from observations on the target hardware."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
+  ]
 }

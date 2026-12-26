@@ -4,12 +4,20 @@
   "title": "Patches 0018 and 0019 are with upstream: delivered 2026-09-11 to Ping-Ke",
   "state": "in_progress",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "Shih, linux-wireless and linux-kernel, from `me@cristiandeluxe.dev` via nova,",
     "all three messages `Completed` with an empty queue. The thread should be in",
     "`lore.kernel.org/linux-wireless`; review mail goes to that account. Nothing",
-    "to do until someone replies."
+    "to do until someone replies.",
+    "2026-12-26: Cross-check the original evidence for `Completed`, `lore.kernel.org/linux-wireless`."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

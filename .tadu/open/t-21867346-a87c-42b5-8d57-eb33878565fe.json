@@ -4,9 +4,17 @@
   "title": "Why the stock 4.4.103 does not flicker with the VOP IOMMU while our",
   "state": "pending",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "notes": [
-    "4.4.167 did is unknown and not needed (mainline drops the IOMMU too). Minor."
+    "4.4.167 did is unknown and not needed (mainline drops the IOMMU too). Minor.",
+    "2026-12-26: Reproduce on the current revision before changing behavior. If it already passes, locate the regression test that protects the case."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

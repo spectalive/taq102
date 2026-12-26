@@ -1,12 +1,21 @@
 {
   "tadu": 2,
   "id": "t-cae52e62-8d7b-48bf-a14e-c7e6d566f0c4",
-  "title": "`modetest` cannot create a dumb buffer (-EINVAL). Moot for glcube,",
+  "title": "Diagnose the modetest dumb-buffer allocation failure",
   "state": "pending",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "notes": [
-    "which allocates through GBM and lima, but still unexplained."
+    "which allocates through GBM and lima, but still unexplained.",
+    "2026-12-26: Reproduce on the current revision before changing behavior. If it already passes, locate the regression test that protects the case.",
+    "Original summary: `modetest` cannot create a dumb buffer (-EINVAL). Moot for glcube,"
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

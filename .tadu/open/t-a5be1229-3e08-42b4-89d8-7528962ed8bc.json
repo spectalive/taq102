@@ -1,11 +1,15 @@
 {
   "tadu": 2,
   "id": "t-a5be1229-3e08-42b4-89d8-7528962ed8bc",
-  "title": "Qualify the RK816 input-limit cache fix in mainline patch 0008 on a",
+  "title": "Qualify the RK816 input-limit cache fix in patch 0008 on an authorized kernel build",
   "state": "pending",
   "category": "bugs",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "later authorised kernel boot. On 2026-09-13, sysfs reported 1500 mA while",
     "hardware held 450 mA (0xa1=0x40); an accepted repeat override did not write",
@@ -15,6 +19,11 @@
     "override in the unplug IRQ. Patch application and the userspace callback",
     "regression passed; complete kernel compilation and live IRQ/sysfs tests",
     "remain unverified. Evidence: `docs/evidence/2026-09-13-charging/README.md`.",
-    "2026-10-29: the complete kernel with patches 0001-0019 compiled with no warnings in the RK816 files; recorded in docs/evidence/2026-09-13-charging/README.md. Only the live IRQ and sysfs tests on a tablet remain."
+    "2026-10-29: the complete kernel with patches 0001-0019 compiled with no warnings in the RK816 files; recorded in docs/evidence/2026-09-13-charging/README.md. Only the live IRQ and sysfs tests on a tablet remain.",
+    "2026-12-26: Compare the cached limit against the hardware reading before and after a power cycle with patch 0008 applied.",
+    "Original summary: Qualify the RK816 input-limit cache fix in mainline patch 0008 on a"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

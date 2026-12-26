@@ -4,8 +4,12 @@
   "title": "Locate the Mac-side API response delay captured on 2026-09-13:",
   "state": "pending",
   "category": "bugs",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "513 ms from heartbeat arrival on en0 to QLC+ response, with an early TCP",
     "acknowledgement and no retransmission. The desk loop was not stalled.",
@@ -15,6 +19,10 @@
     "packet timeline without restarting my running show. Two other",
     "diagnostic drops preceded packet capture and lack packet-level attribution.",
     "Evidence: `docs/evidence/2026-09-13-link-regression/README.md`.",
-    "2026-12-16: tools/qlc-stall-watch holds the parser and reply tracker, and its tests replay the 2026-09-13 capture: the 513 ms wait is found 300 ms in, the 7 ms one is not. The live watcher was left out; its draft is in ~/Backups/git-archive-2026-12-16/taq102.bundle (bot/9928a041-locate-the-mac-side-api-response). Before using one at a show it must drain queued packets before judging, sample only QLC+, limit concurrent captures, and report when tcpdump or a capture fails. The cause of the delay is still unknown."
+    "2026-12-16: tools/qlc-stall-watch holds the parser and reply tracker, and its tests replay the 2026-09-13 capture: the 513 ms wait is found 300 ms in, the 7 ms one is not. The live watcher was left out; its draft is in ~/Backups/git-archive-2026-12-16/taq102.bundle (bot/9928a041-locate-the-mac-side-api-response). Before using one at a show it must drain queued packets before judging, sample only QLC+, limit concurrent captures, and report when tcpdump or a capture fails. The cause of the delay is still unknown.",
+    "2026-12-26: Next check from the existing record: correlate QLC+ request dispatch and host scheduling with the retained packet timeline without restarting my running show."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

@@ -4,8 +4,12 @@
   "title": "Touch on mainline works in recorded sessions, but intermittent failure",
   "state": "in_progress",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "notes": [
     "is not ruled out. On v85 (2026-09-10), IRQ gpio2 15 stayed at 164, the pin",
     "stayed low, and the controller reported zero fingers over i2c; I",
@@ -14,6 +18,10 @@
     "dials on 2026-09-12 (`docs/evidence/2026-09-12-desk-phase4/tablet.txt`).",
     "Next: capture a timestamped finger/drag test with IRQ and finger-count",
     "readings at the same time; compare start-up writes only if a confirmed",
-    "contact produces no events."
+    "contact produces no events.",
+    "2026-12-26: Next check from the existing record: capture a timestamped finger/drag test with IRQ and finger-count readings at the same time; compare start-up writes only if a confirmed contact produces no events."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

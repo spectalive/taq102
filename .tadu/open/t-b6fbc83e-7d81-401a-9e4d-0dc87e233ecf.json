@@ -4,10 +4,18 @@
   "title": "Joining a different Wi-Fi network from the panel needs an on-screen",
   "state": "pending",
   "category": "appliance",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "interface-check"
+  ],
   "notes": [
     "keyboard (deferred in the spec); today the network is set in",
-    "`/data/wifi.conf` over ssh."
+    "`/data/wifi.conf` over ssh.",
+    "2026-12-26: Check keyboard entry, failed authentication and recovery to the previous network on the physical panel."
+  ],
+  "done_when": [
+    "Check the affected view with representative data and record the visible result and the result of the primary interaction."
   ]
 }

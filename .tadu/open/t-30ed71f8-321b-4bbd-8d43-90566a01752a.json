@@ -1,13 +1,22 @@
 {
   "tadu": 2,
   "id": "t-30ed71f8-321b-4bbd-8d43-90566a01752a",
-  "title": "The PLL jitter mechanism is probable, not proven (prediv 12 runs the",
+  "title": "Test the PLL jitter hypothesis against the measured phase detector behavior",
   "state": "pending",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "phase detector at 2 MHz, prediv 2 at 12 MHz); a 348 MHz probe on 2026-09-04",
-    "was cut off. Only matters if the panel clock ever changes."
+    "was cut off. Only matters if the panel clock ever changes.",
+    "2026-12-26: Separate results obtained in simulation from observations on the target hardware.",
+    "Original summary: The PLL jitter mechanism is probable, not proven (prediv 12 runs the"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

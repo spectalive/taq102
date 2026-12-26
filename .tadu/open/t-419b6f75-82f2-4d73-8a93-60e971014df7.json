@@ -1,11 +1,15 @@
 {
   "tadu": 2,
   "id": "t-419b6f75-82f2-4d73-8a93-60e971014df7",
-  "title": "Qualify the finite fog bursts with the rig. All 25 hits,",
+  "title": "Qualify all 25 finite fog bursts on the rig",
   "state": "in_progress",
   "category": "dmx-desk-phase-a",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "including HUMO YA and HUMO VERT, ship in `show/vibra.desk.json` with",
     "controller-side Flash maximum holds; the five-second fog limit reached the",
@@ -13,6 +17,11 @@
     "requirement to implement a finite fog cue is complete. Still owed: observe",
     "physical DMX output reaching zero by the deadline with the client killed",
     "and Wi-Fi pulled during ON. Next: the hands-on rig session below; do not",
-    "substitute a websocket echo for output measurement."
+    "substitute a websocket echo for output measurement.",
+    "2026-12-26: Next check from the existing record: the hands-on rig session below; do not substitute a websocket echo for output measurement.",
+    "Original summary: Qualify the finite fog bursts with the rig. All 25 hits,"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

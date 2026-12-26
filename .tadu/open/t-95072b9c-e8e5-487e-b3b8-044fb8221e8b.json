@@ -1,14 +1,23 @@
 {
   "tadu": 2,
   "id": "t-95072b9c-e8e5-487e-b3b8-044fb8221e8b",
-  "title": "Show mode: the appliance sleeps the screen after five minutes idle, and",
+  "title": "Verify the screen sleep policy while the desk waits in show mode",
   "state": "pending",
   "category": "dmx-desk-phase-a",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "interface-check"
+  ],
   "notes": [
     "a desk waiting for the next cue is idle. Hold the screen on during a show,",
     "give the power button a defined behaviour, and cancel every contact on a",
-    "display transition."
+    "display transition.",
+    "2026-12-26: Next check from the existing record: cue is idle. Hold the screen on during a show, give the power button a defined behaviour, and cancel every contact on a display transition.",
+    "Original summary: Show mode: the appliance sleeps the screen after five minutes idle, and"
+  ],
+  "done_when": [
+    "Check the affected view with representative data and record the visible result and the result of the primary interaction."
   ]
 }

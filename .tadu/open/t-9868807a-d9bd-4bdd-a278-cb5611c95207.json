@@ -1,16 +1,26 @@
 {
   "tadu": 2,
   "id": "t-9868807a-d9bd-4bdd-a278-cb5611c95207",
-  "title": "Built-in `CONFIG_PHY_ROCKCHIP_INNO_VIDEO_COMBO_PHY=y` hangs the boot at",
+  "title": "Investigate the vendor 4.4.167 boot hang with the Rockchip video combo PHY built in",
   "state": "pending",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "low",
+  "kind": "later",
+  "labels": [
+    "regression-test"
+  ],
   "notes": [
     "the PHY's first power-on, before any console; loading the module from `/init`",
     "(`taq102-display`) is the workaround and the cause is open (`README.md`,",
     "\"The display, and what the boot images were really doing wrong\"). Patch",
     "0001's HCLK_VIO_H2P clock did not remove it.",
-    "Finding from the unattended run of 2026-11-11, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: The item is about the vendor 4.4.167 kernel, which the tablet no longer runs: every image since v59 (2026-09-08) is mainline 7.3.0-rc2, and recovery holds mainline v99 (README.md, 2026-11-03). On mainline the same symptom was traced to the PHY probe blocking in genpd_add_device() on the video domain's lock, with the shell still alive (kernel/mainline/ISOLATING-THE-DISPLAY-HANG.md, docs/evidence/2026-09-08-mainline/genpd-deadlock-stack.txt). The fw_devlink=off workaround with CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY=m clears it. The remaining built-in-PHY cause is the open TODO.md item 'Replace the fw_devlink=off workaround with a real fix'. Root-causing the 4.4.167 hang would need a flash on hardware for a kernel nobody ships, and the tablet has not responded since v103. - Resolution: Retired as a vendor-kernel investigation, not fixed: the 4.4.167 built-in hang remains unexplained, and the workaround (loading the module from `/init`) is still the only thing known to avoid it. The tablet no longer runs that kernel: every image since v59 (2026-09-08) is mainline 7.3.0-rc2, and recovery holds mainline v99 (docs/journal.md, \"2026-11-03 — v99 desk image with dmxdesk v0.1.11, flashed\"). Mainline shows a similar symptom, but its relationship to the vendor hang is unknown. The mainline evidence is a stack captured while the PHY was loaded as a module, blocked in genpd_add_device() on the video domain's lock with the shell still alive (kernel/mainline/ISOLATING-THE-DISPLAY-HANG.md, docs/evidence/2026-09-08-mainline/genpd-deadlock-stack.txt); it does not establish what hangs a built-in boot on either kernel. The fw_devlink=off workaround with CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY=m clears the mainline case. The built-in mechanism stays open under the TODO.md item 'Replace the fw_devlink=off [...]"
+    "Finding from the unattended run of 2026-11-11, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: The item is about the vendor 4.4.167 kernel, which the tablet no longer runs: every image since v59 (2026-09-08) is mainline 7.3.0-rc2, and recovery holds mainline v99 (README.md, 2026-11-03). On mainline the same symptom was traced to the PHY probe blocking in genpd_add_device() on the video domain's lock, with the shell still alive (kernel/mainline/ISOLATING-THE-DISPLAY-HANG.md, docs/evidence/2026-09-08-mainline/genpd-deadlock-stack.txt). The fw_devlink=off workaround with CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY=m clears it. The remaining built-in-PHY cause is the open TODO.md item 'Replace the fw_devlink=off workaround with a real fix'. Root-causing the 4.4.167 hang would need a flash on hardware for a kernel nobody ships, and the tablet has not responded since v103. - Resolution: Retired as a vendor-kernel investigation, not fixed: the 4.4.167 built-in hang remains unexplained, and the workaround (loading the module from `/init`) is still the only thing known to avoid it. The tablet no longer runs that kernel: every image since v59 (2026-09-08) is mainline 7.3.0-rc2, and recovery holds mainline v99 (docs/journal.md, \"2026-11-03 — v99 desk image with dmxdesk v0.1.11, flashed\"). Mainline shows a similar symptom, but its relationship to the vendor hang is unknown. The mainline evidence is a stack captured while the PHY was loaded as a module, blocked in genpd_add_device() on the video domain's lock with the shell still alive (kernel/mainline/ISOLATING-THE-DISPLAY-HANG.md, docs/evidence/2026-09-08-mainline/genpd-deadlock-stack.txt); it does not establish what hangs a built-in boot on either kernel. The fw_devlink=off workaround with CONFIG_PHY_ROCKCHIP_INNO_DSIDPHY=m clears the mainline case. The built-in mechanism stays open under the TODO.md item 'Replace the fw_devlink=off [...]",
+    "2026-12-26: Referenced in this checkout: `kernel/mainline/ISOLATING-THE-DISPLAY-HANG.md`, `docs/journal.md`.",
+    "Original summary: Built-in `CONFIG_PHY_ROCKCHIP_INNO_VIDEO_COMBO_PHY=y` hangs the boot at",
+    "2026-12-26: docs/journal.md records v103 in boot and v99 in recovery. Revisit only if the vendor kernel is back in scope. The mainline investigation has separate evidence in kernel/mainline/ISOLATING-THE-DISPLAY-HANG.md."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

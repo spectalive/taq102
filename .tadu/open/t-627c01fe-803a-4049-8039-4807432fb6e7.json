@@ -4,11 +4,19 @@
   "title": "The brightness controller's failed-probe memory and the 30 s cadence",
   "state": "pending",
   "category": "appliance",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "notes": [
     "are tested on the host with traces; a real weak-source run (a plain USB",
     "port for an hour) has not been recorded yet. Record the level trace from",
-    "the log and check it settles."
+    "the log and check it settles.",
+    "2026-12-26: Reproduce on the current revision before changing behavior. If it already passes, locate the regression test that protects the case."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }

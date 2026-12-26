@@ -4,8 +4,12 @@
   "title": "Finish the mainline integration. Linux 7.3.0-rc2 boots on hardware",
   "state": "in_progress",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "(v59), Mesa/Lima draws the cube (v64-v66), touch has produced real events,",
     "and Wi-Fi/charging fixes reached v85-v86. The earlier claim that userspace",
@@ -14,6 +18,10 @@
     "packaging, the `fw_devlink=off` workaround, regulator-backed GPU OPPs, and",
     "the remaining driver and hands-on checks below. Next: wire the mainline kernel",
     "and `modules_install` into the defconfig rather than assembling the ramdisk",
-    "by hand; keep the existing built-in-boot trace task as the deadlock follow-up."
+    "by hand; keep the existing built-in-boot trace task as the deadlock follow-up.",
+    "2026-12-26: Next check from the existing record: wire the mainline kernel and `modules_install` into the defconfig rather than assembling the ramdisk by hand; keep the existing built-in-boot trace task as the deadlock follow-up."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

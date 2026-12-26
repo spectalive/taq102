@@ -1,10 +1,21 @@
 {
   "tadu": 2,
   "id": "t-90489487-a24d-44bd-b6f4-4a3dfb18687b",
-  "title": "Hands-on checks on v46 (2026-09-07): open the panel with a swipe down from",
+  "title": "Check the v46 controls and layout on the physical tablet",
   "state": "blocked",
   "category": "appliance",
-  "type": "untriaged",
-  "priority": "untriaged",
-  "blocker": "the bar and judge the look; drag brightness; leave it unplugged for the chosen minutes and see it sleep, then pick it up and see it wake; tap Wi-Fi off and on. Blocked: needs hands and eyes on the tablet."
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
+  "blocker": "the bar and judge the look; drag brightness; leave it unplugged for the chosen minutes and see it sleep, then pick it up and see it wake; tap Wi-Fi off and on. Blocked: needs hands and eyes on the tablet.",
+  "notes": [
+    "2026-12-26: Separate results obtained in simulation from observations on the target hardware.",
+    "Original summary: Hands-on checks on v46 (2026-09-07): open the panel with a swipe down from"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
+  ]
 }

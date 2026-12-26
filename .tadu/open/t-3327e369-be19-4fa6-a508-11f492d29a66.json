@@ -1,16 +1,25 @@
 {
   "tadu": 2,
   "id": "t-3327e369-be19-4fa6-a508-11f492d29a66",
-  "title": "`/data/log/taq102-app.log` grows without rotation: 143,431,240 bytes on",
+  "title": "Bound growth of /data/log/taq102-app.log with log rotation",
   "state": "pending",
   "category": "dmx-desk-phase-a",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "2026-10-19 after 22 days up, mostly the desk's `desk: N flips so far` line",
     "every ten seconds. A `grep` over it pegged the tablet (load 15) and outlived",
     "the ssh timeout. Next: rotate or cap it in the launcher (keep the last few",
     "MB), and decide whether an unchanged flips line needs repeating.",
-    "2026-12-16: taq102-logcap keeps the log and its archive under 4 MiB each and trims an oversized one at boot; tested on the Mac and under BusyBox. Open: ship it in the next image."
+    "2026-12-16: taq102-logcap keeps the log and its archive under 4 MiB each and trims an oversized one at boot; tested on the Mac and under BusyBox. Open: ship it in the next image.",
+    "2026-12-26: Next check from the existing record: rotate or cap it in the launcher (keep the last few MB), and decide whether an unchanged flips line needs repeating.",
+    "Original summary: `/data/log/taq102-app.log` grows without rotation: 143,431,240 bytes on"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

@@ -1,11 +1,15 @@
 {
   "tadu": 2,
   "id": "t-1692c4f5-0eb9-430d-9e09-a686ee0e67d7",
-  "title": "The desk as a professional busking surface: the plan is",
+  "title": "Review the revised plan for live manual control of the desk",
   "state": "in_progress",
   "category": "dmx-desk-phase-a",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "`docs/journal.md` (the reviewer reviews in",
     "`docs/evidence/` and",
@@ -22,6 +26,11 @@
     "Next: measure timestamped touch-to-DMX with enough samples and resolve the",
     "tail before accepting the phase. Phase 5's 17 finite accents are built;",
     "rig timing/HTP priority and cooldown remain open, as does Phase 6 position.",
-    "Show readiness is not established by these bench checks alone."
+    "Show readiness is not established by these bench checks alone.",
+    "2026-12-26: Referenced in this checkout: `docs/journal.md`.",
+    "Original summary: The desk as a professional busking surface: the plan is"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

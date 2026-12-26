@@ -1,13 +1,22 @@
 {
   "tadu": 2,
   "id": "t-4a6cdb23-350e-4f70-b0cf-166a7d5b34fc",
-  "title": "Rare `[drm] flip_done timed out` followed by two `vop_crtc_enable`, a",
+  "title": "Investigate the intermittent DRM flip timeout and 250 ms blackout",
   "state": "pending",
   "category": "bugs",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "250 ms blackout: 1 in 20 slow flips, 0 in 45 min of glcube (2026-09-04).",
-    "Reproduce with `fliptest` pause mode before touching the driver."
+    "Reproduce with `fliptest` pause mode before touching the driver.",
+    "2026-12-26: Cross-check the original evidence for `fliptest`.",
+    "Original summary: Rare `[drm] flip_done timed out` followed by two `vop_crtc_enable`, a"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

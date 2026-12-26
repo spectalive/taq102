@@ -4,7 +4,17 @@
   "title": "Locate the maskrom test point. Blocked on the same teardown. Today's ways",
   "state": "blocked",
   "category": "blocked",
-  "type": "untriaged",
-  "priority": "untriaged",
-  "blocker": "into loader mode are `reboot-loader` from a running system and both buttons from a dark U-Boot, which took several tries each time."
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "validation"
+  ],
+  "blocker": "into loader mode are `reboot-loader` from a running system and both buttons from a dark U-Boot, which took several tries each time.",
+  "notes": [
+    "2026-12-26: Cross-check the original evidence for `reboot-loader`."
+  ],
+  "done_when": [
+    "Record the input, the expected result and the actual result for the named check."
+  ]
 }

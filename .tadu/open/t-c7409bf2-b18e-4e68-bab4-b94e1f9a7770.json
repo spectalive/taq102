@@ -1,14 +1,23 @@
 {
   "tadu": 2,
   "id": "t-c7409bf2-b18e-4e68-bab4-b94e1f9a7770",
-  "title": "Mainline `u_serial` warns in `gs_close()` when the host vanishes with",
+  "title": "Reproduce the mainline u_serial warning in gs_close with an open ACM console",
   "state": "pending",
   "category": "infrastructure-and-tooling",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "the ACM console open (seen when the Mac rebooted). Harmless; a report for",
     "the gadget list some day.",
-    "2026-12-16: docs/research/u_serial-gs_close-warning-report.md is an unsent draft. The only trace is a tablet-initiated shutdown on a tainted kernel. Open: reproduce on a clean boot and read line 703 of that tree."
+    "2026-12-16: docs/research/u_serial-gs_close-warning-report.md is an unsent draft. The only trace is a tablet-initiated shutdown on a tainted kernel. Open: reproduce on a clean boot and read line 703 of that tree.",
+    "2026-12-26: Referenced in this checkout: `docs/research/u_serial-gs_close-warning-report.md`.",
+    "Original summary: Mainline `u_serial` warns in `gs_close()` when the host vanishes with"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

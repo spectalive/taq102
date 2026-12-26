@@ -4,10 +4,18 @@
   "title": "`/dev/rga` (2D accelerator) is available and unused; `particles` could",
   "state": "pending",
   "category": "future-ideas",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "low",
+  "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "notes": [
     "blit through it instead of the CPU.",
-    "Finding from the unattended run of 2026-11-17, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: `particles` could - Blocked 2026-11-17: on the mainline kernel there is no `/dev/rga`. That node was the vendor driver (kernel/rk3126-taq102-hybrid.dts only). Mainline has the V4L2 m2m driver (`VIDEO_ROCKCHIP_RGA`, a `/dev/videoN` node); neither `kernel/mainline/taq102-mainline.config` nor `rk3126-taq102.dts` enables it or has an `rga` node. - Smallest next step (needs the owner and the tablet, which is unresponsive after v103): add the rga DT node and the config option, flash, confirm the m2m node, then rewrite `blit_band` in `src/particles.c` around V4L2 with dmabuf import of the dumb buffer. Unverifiable host-side, so no code was written."
+    "Finding from the unattended run of 2026-11-17, recorded here on 2026-12-16 because its branch was never merged; check it against the current code: `particles` could - Blocked 2026-11-17: on the mainline kernel there is no `/dev/rga`. That node was the vendor driver (kernel/rk3126-taq102-hybrid.dts only). Mainline has the V4L2 m2m driver (`VIDEO_ROCKCHIP_RGA`, a `/dev/videoN` node); neither `kernel/mainline/taq102-mainline.config` nor `rk3126-taq102.dts` enables it or has an `rga` node. - Smallest next step (needs the owner and the tablet, which is unresponsive after v103): add the rga DT node and the config option, flash, confirm the m2m node, then rewrite `blit_band` in `src/particles.c` around V4L2 with dmabuf import of the dumb buffer. Unverifiable host-side, so no code was written.",
+    "2026-12-26: Cross-check the original evidence for `VIDEO_ROCKCHIP_RGA`, `kernel/mainline/taq102-mainline.config`, `rk3126-taq102.dts`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

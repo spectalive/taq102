@@ -4,12 +4,20 @@
   "title": "The device tree names the i2c-2 0x18 sensor `STK8BAxx`; it is a Silan",
   "state": "pending",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "SC7A20 (WHO_AM_I 0x11), and the vendor `lis3dh.c` would refuse it too (it",
     "checks for 0x33), so no DT rename binds a kernel driver. `src/accel.c` drives",
     "it raw. Drop the node with the next resource-image flash to silence",
-    "`sensor_chip_init: ops is null`; not worth a flash on its own."
+    "`sensor_chip_init: ops is null`; not worth a flash on its own.",
+    "2026-12-26: Next check from the existing record: resource-image flash to silence `sensor_chip_init: ops is null`; not worth a flash on its own."
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

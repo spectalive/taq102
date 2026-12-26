@@ -1,15 +1,24 @@
 {
   "tadu": 2,
   "id": "t-55cb4c73-6b3c-4e58-adba-de7375130346",
-  "title": "`cck_pd_set` is NULL for 8703b where 8723d has",
+  "title": "Check the missing cck_pd_set handler for 8703b against the 8723d implementation",
   "state": "pending",
   "category": "kernel-and-drivers",
-  "type": "untriaged",
-  "priority": "untriaged",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "labels": [
+    "hardware-check"
+  ],
   "notes": [
     "`rtw8723d_phy_cck_pd_set`: dynamic CCK packet-detection thresholds, which",
     "help 11b reception in noise. A feature this chip could have rather than a",
     "defect; it needs 8703b's own threshold tables, not a copy of the sibling's.",
-    "2026-12-16: patches 0020 and 0021 are in kernel/mainline/experimental with the model test (404992 steps, 9 mutations caught, rerun today) and the KUnit harness (last run 2026-11-10). Not applied and never run on a tablet. Next: repeat the ext_lna grep on the vendor tree f016d717, build an image with 0018 to 0021, associate, and watch register 0xa0a."
+    "2026-12-16: patches 0020 and 0021 are in kernel/mainline/experimental with the model test (404992 steps, 9 mutations caught, rerun today) and the KUnit harness (last run 2026-11-10). Not applied and never run on a tablet. Next: repeat the ext_lna grep on the vendor tree f016d717, build an image with 0018 to 0021, associate, and watch register 0xa0a.",
+    "2026-12-26: Next check from the existing record: repeat the ext_lna grep on the vendor tree f016d717, build an image with 0018 to 0021, associate, and watch register 0xa0a.",
+    "Original summary: `cck_pd_set` is NULL for 8703b where 8723d has"
+  ],
+  "done_when": [
+    "Record the hardware and configuration used, the input applied and the observed output on the device."
   ]
 }

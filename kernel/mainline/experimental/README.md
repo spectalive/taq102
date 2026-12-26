@@ -19,6 +19,20 @@ devfreq and left the tablet unresponsive (`docs/journal.md`). Since then
    repeated reboots.
 4. Only then add devfreq, and hold a sustained GPU load.
 
+## `v104a-qt-desk-cpufreq.patch`
+
+The working-tree sources of November 2026 behind the v103 and v104a images
+(`docs/journal.md`, 2026-11-04), kept from an uncommitted checkout. Made against
+666a6d0. It covers RK816 `vdd_arm` and `vdd_logic`, the CPU operating points,
+the `cpufreq-dt-platdev` entries, and the Qt desk as the boot default with its
+launcher and ramdisk packing.
+
+v103 left the tablet unresponsive. The board DTS here has the v104a changes (no
+GPU devfreq, 250 us of settling), and v104a was never flashed. The governor
+setting of v104a is not in this patch. Two files have changed on `main` since,
+`taq102-app` and `make-desk-ramdisk.sh`, so rebase it by hand and test the kernel
+part and the Qt desk part separately.
+
 ## CCK packet detection for the RTL8703B (2026-11-10)
 
 `0020` and `0021`, in this folder so that nothing applies them with the numbered

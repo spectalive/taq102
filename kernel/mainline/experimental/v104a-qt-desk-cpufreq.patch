@@ -1,0 +1,273 @@
+diff --git a/br2-external/board/taq102/rootfs-overlay/usr/bin/taq102-app b/br2-external/board/taq102/rootfs-overlay/usr/bin/taq102-app
+index 07278d2..79ab21b 100755
+--- a/br2-external/board/taq102/rootfs-overlay/usr/bin/taq102-app
++++ b/br2-external/board/taq102/rootfs-overlay/usr/bin/taq102-app
+@@ -15,9 +15,13 @@
+ # The restart limit matters: a crash loop against a KMS surface would otherwise
+ # spend the whole uptime taking and dropping DRM master.
+ 
++# The Qt desk is the default since 2026-11-04 (owner). Its runtime lives on
++# /data; /data/taq102-use-c-desk keeps the C desk without a reflash.
+ APP=${TAQ102_APP:-}
+ if [ -z "$APP" ]; then
+-    if [ -x /usr/bin/taq102-desk ]; then
++    if [ -x /usr/bin/taq102-qt-desk ] && [ ! -e /data/taq102-use-c-desk ]; then
++        APP=/usr/bin/taq102-qt-desk
++    elif [ -x /usr/bin/taq102-desk ]; then
+         APP=/usr/bin/taq102-desk
+     else
+         APP=/usr/bin/glcube
+@@ -96,8 +100,17 @@ release_console
+ n=0
+ while [ $n -lt $LIMIT ]; do
+     log "starting $APP (attempt $((n + 1)))"
+-    "$APP" >> "$LOG" 2>&1
++    rc=0
++    "$APP" >> "$LOG" 2>&1 || rc=$?
+     n=$((n + 1))
++    # The Qt desk falls back to the C desk: at once when its runtime is
++    # missing (exit 3), else after its own budget.
++    if [ "$APP" = /usr/bin/taq102-qt-desk ] && { [ "$rc" -eq 3 ] || [ "$n" -eq "$LIMIT" ]; }; then
++        log "$APP exited $rc after $n attempts; falling back to the C desk for this boot"
++        APP=/usr/bin/taq102-desk
++        n=0
++        continue
++    fi
+     # Once the desk exhausts its budget, keep the cube for this boot. The
+     # cube retains its own bounded retry budget and never switches back.
+     if [ "$n" -eq "$LIMIT" ] && [ "$APP" = /usr/bin/taq102-desk ]; then
+diff --git a/br2-external/package/dmxdesk/taq102-qt-desk b/br2-external/package/dmxdesk/taq102-qt-desk
+new file mode 100644
+index 0000000..cd30b4c
+--- /dev/null
++++ b/br2-external/package/dmxdesk/taq102-qt-desk
+@@ -0,0 +1,41 @@
++#!/bin/sh
++# Start the Qt Quick desk over the C desk's --qt-pipe backend.
++#
++# The Qt and Mesa runtime is about 126 MB, too big for the initramfs, so it
++# lives on /data; qt-desk, its QML and the backend ship here, pinned with the
++# dmxdesk release. Exit 3 means the runtime is missing or incomplete, and
++# taq102-app falls back to the C desk at once instead of retrying.
++set -eu
++runtime=${TAQ102_QT_RUNTIME:-/data/qt-runtime}
++share=/usr/share/dmxdesk
++for need in lib/libQt6Quick.so.6 lib/qt6/plugins/platforms/libqeglfs.so \
++        lib/qt6/qml/QtQuick/qmldir; do
++    if [ ! -e "$runtime/$need" ]; then
++        echo "taq102-qt-desk: $runtime/$need missing" >&2
++        exit 3
++    fi
++done
++
++# Mainline input numbering is probe-order dependent; find the power key by name.
++power_node=
++attempt=0
++while [ -z "$power_node" ] && [ "$attempt" -lt 10 ]; do
++    for event in /sys/class/input/event*; do
++        if [ "$(cat "$event/device/name" 2>/dev/null)" = "rk805 pwrkey" ]; then
++            power_node=/dev/input/${event##*/}
++        fi
++    done
++    [ -n "$power_node" ] || sleep 1
++    attempt=$((attempt + 1))
++done
++
++export LD_LIBRARY_PATH="$runtime/lib"
++export QT_QPA_PLATFORM=eglfs
++export QT_QPA_EGLFS_KMS_CONFIG="$share/qt-kms.json"
++export QT_PLUGIN_PATH="$runtime/lib/qt6/plugins"
++export QML_IMPORT_PATH="$runtime/lib/qt6/qml"
++export QT_QPA_FONTDIR=/usr/share/fonts/taq102
++
++set -- --backend /usr/bin/dmxdesk --map "$share/vibra.desk.json" --qml "$share/qml/Main.qml"
++[ -z "$power_node" ] || set -- "$@" --power "$power_node"
++exec /usr/bin/qt-desk "$@"
+diff --git a/br2-external/package/taq102-cube/taq102-cube.mk b/br2-external/package/taq102-cube/taq102-cube.mk
+index 5758206..86a3aa0 100644
+--- a/br2-external/package/taq102-cube/taq102-cube.mk
++++ b/br2-external/package/taq102-cube/taq102-cube.mk
+@@ -5,6 +5,8 @@
+ ################################################################################
+ 
+ TAQ102_CUBE_VERSION = 1.0
++TAQ102_CUBE_SITE = $(BR2_EXTERNAL_TAQ102_PATH)/package/taq102-cube
++TAQ102_CUBE_SITE_METHOD = local
+ TAQ102_CUBE_LICENSE = MIT
+ 
+ # Only the loader script. The modules it loads (phy-rockchip-inno-dsidphy,
+diff --git a/kernel/mainline/0020-cpufreq-dt-platdev-add-rk3126-and-rk3128.diff b/kernel/mainline/0020-cpufreq-dt-platdev-add-rk3126-and-rk3128.diff
+new file mode 100644
+index 0000000..309d942
+--- /dev/null
++++ b/kernel/mainline/0020-cpufreq-dt-platdev-add-rk3126-and-rk3128.diff
+@@ -0,0 +1,13 @@
++diff --git a/drivers/cpufreq/cpufreq-dt-platdev.c b/drivers/cpufreq/cpufreq-dt-platdev.c
++index 371ca1fe9..93d21d6d1 100644
++--- a/drivers/cpufreq/cpufreq-dt-platdev.c
+++++ b/drivers/cpufreq/cpufreq-dt-platdev.c
++@@ -70,6 +70,8 @@ static const struct of_device_id allowlist[] __initconst = {
++ 	{ .compatible = "rockchip,rk3036", },
++ 	{ .compatible = "rockchip,rk3066a", },
++ 	{ .compatible = "rockchip,rk3066b", },
+++	{ .compatible = "rockchip,rk3126", },
+++	{ .compatible = "rockchip,rk3128", },
++ 	{ .compatible = "rockchip,rk3188", },
++ 	{ .compatible = "rockchip,rk3228", },
++ 	{ .compatible = "rockchip,rk3288", },
+diff --git a/kernel/mainline/rk3126-taq102.dts b/kernel/mainline/rk3126-taq102.dts
+index 85c7d4a..986cdf9 100644
+--- a/kernel/mainline/rk3126-taq102.dts
++++ b/kernel/mainline/rk3126-taq102.dts
+@@ -351,6 +351,72 @@
+ 			rockchip,sleep-filter-current-microamp = <100000>;
+ 			input-current-limit-microamp = <1600000>;
+ 		};
++
++		/*
++		 * Only the two rails that scale. Ranges from the vendor
++		 * tree (DCDC_REG1/2, 0.75-1.5 V); the floors are this board's own.
++		 * The other bucks and LDOs stay undescribed, so the core never
++		 * touches them. vdd_logic also feeds the DDR controller, which the
++		 * bootloader leaves at 300 MHz on 1.1 V (BUCK2 VSEL 0x1f, read
++		 * 2026-11-03), so nothing may take it below that. The ramp register
++		 * is left as the bootloader set it; 250 us of settling after every
++		 * rise covers the full 1.0-1.45 V swing at the slowest table rate,
++		 * 2 mV/us, before cpufreq raises the clock.
++		 */
++		regulators {
++			vdd_arm: dcdc1 {
++				regulator-name = "vdd_arm";
++				regulator-min-microvolt = <1000000>;
++				regulator-max-microvolt = <1450000>;
++				regulator-settling-time-up-us = <250>;
++				regulator-always-on;
++				regulator-boot-on;
++			};
++
++			vdd_logic: dcdc2 {
++				regulator-name = "vdd_logic";
++				regulator-min-microvolt = <1100000>;
++				regulator-max-microvolt = <1250000>;
++				regulator-settling-time-up-us = <250>;
++				regulator-always-on;
++				regulator-boot-on;
++			};
++		};
++	};
++};
++
++/*
++ * CPU frequency scaling. rk3128.dtsi's table runs 816 MHz at 1.075 V, and
++ * at 1.1 V a ten-minute md5 soak at 816 MHz gave 2 wrong sums in 4356 runs
++ * (2026-11-04). These are the vendor tree's voltages for its highest
++ * leakage bin (opp-microvolt-L0), which hold for any part; the vendor
++ * picks lower ones from the efuse leakage, which mainline does not read.
++ */
++&cpu0 {
++	cpu-supply = <&vdd_arm>;
++};
++
++&cpu_opp_table {
++	opp-216000000 {
++		opp-microvolt = <1000000 1000000 1450000>;
++	};
++	opp-408000000 {
++		opp-microvolt = <1000000 1000000 1450000>;
++	};
++	opp-600000000 {
++		opp-microvolt = <1150000 1150000 1450000>;
++	};
++	opp-696000000 {
++		opp-microvolt = <1150000 1150000 1450000>;
++	};
++	opp-816000000 {
++		opp-microvolt = <1200000 1200000 1450000>;
++	};
++	opp-1008000000 {
++		opp-microvolt = <1325000 1325000 1450000>;
++	};
++	opp-1200000000 {
++		opp-microvolt = <1425000 1425000 1450000>;
+ 	};
+ };
+ 
+@@ -469,20 +535,16 @@
+ 
+ /*
+  * The Mali-400 MP2, for lima. rk3128.dtsi leaves it disabled; clocks,
+- * reset, OPPs and RK3128_PD_GPU all come from there. The vendor tree also
+- * hands it vdd_logic as mali-supply; that regulator is not described on
+- * mainline yet, and lima treats the supply as optional.
++ * reset, OPPs and RK3128_PD_GPU all come from there.
+  */
+ &gpu {
+ 	status = "okay";
+ 	/*
+-	 * No devfreq. rk3128.dtsi gives the GPU an OPP table up to 480 MHz, and
+-	 * with no mali-supply described lima runs simple_ondemand over it with
+-	 * the clock alone: measured 2026-09-09 on v66, 150 transitions in the
+-	 * first minute, then a pp0 job timeout at 87 s and a GPU that no reset
+-	 * brings back. Without the table lima keeps the clock the bootloader
+-	 * left, 148.5 MHz, which draws the cube at full rate. Restore the table
+-	 * once the RK816 regulators exist here and vdd_logic is its supply.
++	 * No devfreq yet. Without mali-supply lima ran simple_ondemand over the
++	 * table with the clock alone, and at 480 MHz on 1.1 V a pp0 job timed
++	 * out after 87 s with no recovery (v66, 2026-09-09). vdd_logic is now
++	 * described below the PMIC; GPU scaling comes back once the CPU side
++	 * has booted and soaked on it.
+ 	 */
+ 	/delete-property/ operating-points-v2;
+ 	/*
+diff --git a/tools/make-desk-ramdisk.sh b/tools/make-desk-ramdisk.sh
+index 805ec5f..02ce2fa 100755
+--- a/tools/make-desk-ramdisk.sh
++++ b/tools/make-desk-ramdisk.sh
+@@ -7,6 +7,10 @@
+ # every unrelated file, mode, symlink, device node, module and the diagnostic
+ # /init. No extraction or privileged filesystem writes are needed on the host.
+ # Requires Python 3, cpio with -R uid:gid support, gzip, and git.
++# The Qt desk (QT_DESK_BIN, default output/qt-desk) and its QML from the same
++# dmxdesk checkout ship too; its Qt runtime stays on /data. MODULES_DIR, when
++# set, replaces the base's kernel modules with that directory's *.ko, for a
++# kernel whose configuration changed.
+ set -eu
+ here=$(cd "$(dirname "$0")/.." && pwd)
+ base=${1:?usage: make-desk-ramdisk.sh <base.cpio.gz> <out.cpio.gz>}
+@@ -19,6 +23,8 @@ out=${2:?usage: make-desk-ramdisk.sh <base.cpio.gz> <out.cpio.gz>}
+ bin=${DMXDESK_BIN:-$here/output/dmxdesk}
+ [ -n "${DMXDESK_BIN:-}" ] || [ -f "$bin" ] || "$here/tools/build-dmxdesk.sh"
+ [ -f "$bin" ] || { echo "desk executable is missing: $bin" >&2; exit 1; }
++qt_bin=${QT_DESK_BIN:-$here/output/qt-desk}
++[ -f "$qt_bin" ] || { echo "Qt desk executable is missing: $qt_bin" >&2; exit 1; }
+ # The map and its provenance come from the same dmxdesk checkout as the build.
+ dmxdesk=${DMXDESK_DIR:-$("$here/tools/get-dmxdesk.sh")}
+ mkdir -p "$here/output"
+@@ -32,14 +38,23 @@ cp "$here/br2-external/board/taq102/rootfs-overlay/usr/bin/taq102-app" "$work/pa
+ # The base rootfs predates the saved-MAC fix (ef53dfd); the later entry wins.
+ cp "$here/br2-external/package/taq102-wifi/taq102-wifi" "$work/payload/usr/sbin/taq102-wifi"
+ cp "$dmxdesk/show/vibra.desk.json" "$work/payload/usr/share/dmxdesk/vibra.desk.json"
++cp "$qt_bin" "$work/payload/usr/bin/qt-desk"
++cp "$here/br2-external/package/dmxdesk/taq102-qt-desk" "$work/payload/usr/bin/taq102-qt-desk"
++printf '%s\n' '{"device":"/dev/dri/card0","hwcursor":false}' > "$work/payload/usr/share/dmxdesk/qt-kms.json"
++cp -R "$dmxdesk/qt/qml" "$work/payload/usr/share/dmxdesk/qml"
++if [ -n "${MODULES_DIR:-}" ]; then
++    release=$(basename "$MODULES_DIR")
++    mkdir -p "$work/payload/lib/modules/$release"
++    cp "$MODULES_DIR"/*.ko "$work/payload/lib/modules/$release/"
++fi
+ python3 "$dmxdesk/tools/desk-map-version.py" "$dmxdesk" > "$work/payload/usr/share/dmxdesk/VERSION"
+ chmod 0755 "$work/payload/usr/bin/"* "$work/payload/usr/sbin/"* "$work/payload/usr/share/dmxdesk"
+-chmod 0644 "$work/payload/usr/share/dmxdesk/"*
++find "$work/payload/usr/share/dmxdesk" -type d -exec chmod 0755 {} +
++find "$work/payload/usr/share/dmxdesk" -type f -exec chmod 0644 {} +
++[ ! -d "$work/payload/lib" ] || find "$work/payload/lib" -type f -exec chmod 0644 {} +
+ (
+     cd "$work/payload"
+-    printf '%s\n' usr/share/dmxdesk usr/bin/dmxdesk usr/bin/taq102-desk \
+-        usr/bin/taq102-app usr/sbin/taq102-wifi usr/share/dmxdesk/vibra.desk.json \
+-        usr/share/dmxdesk/VERSION |
++    find usr lib -mindepth 1 2>/dev/null | LC_ALL=C sort |
+         cpio -o -H newc -R 0:0
+ ) > "$work/extra.cpio"
+ gzip -dc "$base" > "$work/combined.cpio"
